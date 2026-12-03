@@ -3,12 +3,17 @@ import type { ErrorResponse } from "@/typedefs/http";
 import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
 import { users } from "./users";
 
+type LoginBody = {
+  username: string;
+  password: string;
+};
+
 export async function mockLogin({
   request,
 }: {
   request: StrictRequest<DefaultBodyType>;
 }): Promise<HttpResponse<LoginSuccessResponse | ErrorResponse>> {
-  const body = (await request.json()) as any;
+  const body = (await request.json()) as LoginBody;
 
   const user = users.find(user => user.auth.username === body.username && user.auth.password === body.password);
 
