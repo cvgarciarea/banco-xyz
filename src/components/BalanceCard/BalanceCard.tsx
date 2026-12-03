@@ -15,6 +15,7 @@ export default function BalanceCard({ showTransfersButton = true, orientation = 
     isLoading,
     isError,
   } = useQuery({
+    enabled: !!token,
     queryKey: ["my-balance", user ? user.id : "no-user"],
     queryFn: () => getMyBalance({ token: token ?? "" }),
   });
