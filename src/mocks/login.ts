@@ -1,4 +1,5 @@
-import { LoginErrorResponse, LoginSuccessResponse } from "@/typedefs/auth";
+import { LoginSuccessResponse } from "@/typedefs/auth";
+import type { ErrorResponse } from "@/typedefs/http";
 import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
 import { users } from "./users";
 
@@ -6,7 +7,7 @@ export async function mockLogin({
   request,
 }: {
   request: StrictRequest<DefaultBodyType>;
-}): Promise<HttpResponse<LoginSuccessResponse | Omit<LoginErrorResponse, "status">>> {
+}): Promise<HttpResponse<LoginSuccessResponse | ErrorResponse>> {
   const body = (await request.json()) as any;
 
   const user = users.find(user => user.username === body.username && user.password === body.password);

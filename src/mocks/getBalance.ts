@@ -1,3 +1,4 @@
+import type { ErrorResponse } from "@/typedefs/http";
 import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
 import { users } from "./users";
 
@@ -6,15 +7,11 @@ export type GetBalanceSuccessResponse = {
   accountBalance: number;
 };
 
-export type GetBalanceErrorResponse = {
-  message: string;
-};
-
 export async function mockGetBalance({
   request,
 }: {
   request: StrictRequest<DefaultBodyType>;
-}): Promise<HttpResponse<GetBalanceSuccessResponse | GetBalanceErrorResponse>> {
+}): Promise<HttpResponse<GetBalanceSuccessResponse | ErrorResponse>> {
   const authHeader = request.headers.get("Authorization");
 
   if (!authHeader || !authHeader.startsWith("Bearer")) {
