@@ -57,19 +57,21 @@ export const SessionProvider = ({ children }: PropsWithChildren) => {
         [TOKEN_KEY, USER_KEY].map(key => SecureStore.getItemAsync(key)),
       );
 
+      let tokenValue: string | null = storedToken;
+      let userValue: User | null = null;
+
       if (storedToken && storedUser) {
         try {
-          setToken(storedToken);
-          setUser(JSON.parse(storedUser) as User);
-          return;
+          userValue = JSON.parse(storedUser);
         } catch {
-        } finally {
-          setIsLoading(false);
+          tokenValue = null;
+          userValue = null;
         }
       }
 
-      setToken(null);
-      setUser(null);
+      setToken(tokenValue);
+      setUser(userValue);
+      setIsLoading(false);
     };
 
     setIsLoading(true);
