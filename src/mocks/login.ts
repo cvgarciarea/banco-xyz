@@ -10,15 +10,15 @@ export async function mockLogin({
 }): Promise<HttpResponse<LoginSuccessResponse | ErrorResponse>> {
   const body = (await request.json()) as any;
 
-  const user = users.find(user => user.username === body.username && user.password === body.password);
+  const user = users.find(user => user.auth.username === body.username && user.auth.password === body.password);
 
   if (user) {
     const response: LoginSuccessResponse = {
-      token: user.token,
+      token: user.auth.token,
       user: {
-        id: user.id,
-        email: user.email,
-        name: user.name,
+        id: user.profile.id,
+        email: user.profile.email,
+        name: user.profile.name,
       },
     };
 

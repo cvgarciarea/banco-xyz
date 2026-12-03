@@ -1,6 +1,6 @@
 import type { ErrorResponse } from "@/typedefs/http";
 import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
-import { users } from "./users";
+import { getUserFromHeader } from "./getUserFromHeader";
 
 export type GetBalanceSuccessResponse = {
   currency: string;
@@ -12,16 +12,7 @@ export async function mockGetBalance({
 }: {
   request: StrictRequest<DefaultBodyType>;
 }): Promise<HttpResponse<GetBalanceSuccessResponse | ErrorResponse>> {
-  const authHeader = request.headers.get("Authorization");
-
-  if (!authHeader || !authHeader.startsWith("Bearer")) {
-    return HttpResponse.json({ message: "Unauthorized: Invalid token" }, { status: 401 });
-  }
-
-  const headerPreffix = "Bearer ";
-  const token = authHeader.slice(headerPreffix.length);
-
-  const user = users.find(user => user.token === token);
+  const user = getUserFromHeader(request.headers);
 
   if (!user) {
     return HttpResponse.json({ message: "Unauthorized: Invalid token" }, { status: 401 });
