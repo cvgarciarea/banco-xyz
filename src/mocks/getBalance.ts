@@ -1,11 +1,7 @@
+import type { GetBalanceSuccessResponse } from "@/typedefs/balance";
 import type { ErrorResponse } from "@/typedefs/http";
 import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
 import { getUserFromHeader } from "./getUserFromHeader";
-
-export type GetBalanceSuccessResponse = {
-  currency: string;
-  accountBalance: number;
-};
 
 export async function mockGetBalance({
   request,
