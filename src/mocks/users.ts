@@ -21,18 +21,52 @@ export type MockUser = {
 export const users: MockUser[] = [
   {
     auth: {
-      username: "test01",
+      username: "miguel",
       password: "123456",
-      token: "testing-token-01",
+      token: "miguel-token",
     },
     profile: {
       id: 2,
-      name: "Testing User 01",
-      email: "test01@mail.com",
-      document: "123",
+      name: "Miguel Barrios",
+      email: "miguelb@mail.com",
+      document: "miguel123",
     },
     account: {
       balance: 4523,
+      currency: "UYU",
+    },
+  },
+  {
+    auth: {
+      username: "jorge",
+      password: "123456",
+      token: "jorge-token",
+    },
+    profile: {
+      id: 452,
+      name: "Jorge Acosta",
+      email: "jorgea@mail.com",
+      document: "jorge123",
+    },
+    account: {
+      balance: 4523,
+      currency: "UYU",
+    },
+  },
+  {
+    auth: {
+      username: "maria",
+      password: "123456",
+      token: "maria-token",
+    },
+    profile: {
+      id: 9,
+      name: "Maria Rodriguez",
+      email: "mariar@mail.com",
+      document: "maria123",
+    },
+    account: {
+      balance: 9999,
       currency: "UYU",
     },
   },

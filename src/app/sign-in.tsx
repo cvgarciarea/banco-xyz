@@ -7,7 +7,7 @@ import { Alert, Button, StyleSheet, TextInput, View } from "react-native";
 
 export default function SignIn() {
   const { signIn } = useAuth();
-  const [username, setUsername] = useState("test01");
+  const [username, setUsername] = useState("miguel");
   const [password, setPassword] = useState("123456");
   const [loading] = useState(false);
 
