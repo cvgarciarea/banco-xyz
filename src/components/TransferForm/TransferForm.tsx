@@ -175,6 +175,7 @@ const TransferForm = () => {
           render={({ field: { onChange, value } }) => (
             <Switch
               value={value}
+              testID="instant-switch"
               onValueChange={value => {
                 setBEError(null);
                 onChange(value);
