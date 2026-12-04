@@ -1,26 +1,16 @@
-import { getMyBalance } from "@/api/getMyBalance";
-import { useAuth } from "@/contexts/Auth";
-import { balanceKeyFactory } from "@/utils/queryKeyFactory";
-import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useCallback } from "react";
 import { ActivityIndicator, Button, Text, View } from "react-native";
 import { styles } from "./BalanceCard.styles";
 import type { BalanceCardProps } from "./BalanceCard.types";
 
-export default function BalanceCard({ showTransfersButton = true, orientation = "vertical" }: BalanceCardProps) {
-  const { user, token } = useAuth();
-
-  const {
-    data: balance,
-    isLoading,
-    isError,
-  } = useQuery({
-    enabled: !!token,
-    queryKey: balanceKeyFactory.byUser(user?.id),
-    queryFn: () => getMyBalance({ token: token! }),
-  });
-
+export default function BalanceCard({
+  isLoading,
+  isError,
+  balance,
+  showTransfersButton = true,
+  orientation = "vertical",
+}: BalanceCardProps) {
   const onNavigateToTransfersList = useCallback(() => {
     router.push("/my-transfers");
   }, []);

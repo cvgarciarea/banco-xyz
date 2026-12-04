@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     padding: 10,
     flexDirection: "row",
-    width: "95%",
+    width: "100%",
     marginVertical: 16,
   },
 
