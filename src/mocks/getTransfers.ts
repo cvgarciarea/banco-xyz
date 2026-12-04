@@ -19,6 +19,10 @@ export async function mockGetTransfers({
 
   const { searchParams } = new URL(request.url);
   const search = searchParams.get("search")?.toLowerCase();
+  const low = searchParams.get("low");
+  const high = searchParams.get("high");
+  const dateStart = searchParams.get("dateStart");
+  const dateEnd = searchParams.get("dateEnd");
 
   const userTransfers: GetTransfersSuccessResponse = transfers
     .filter(
@@ -26,6 +30,10 @@ export async function mockGetTransfers({
         transfer.payeer.document === user.profile.document || transfer.recipientDocument === user.profile.document,
     )
     .filter(transfer => (!search ? transfer : transfer.payeer.name.toLowerCase().includes(search)))
+    .filter(transfer => (!low ? transfer : transfer.value >= Number.parseInt(low)))
+    .filter(transfer => (!high ? transfer : transfer.value <= Number.parseInt(high)))
+    .filter(transfer => (!dateStart ? transfer : transfer.date.localeCompare(dateStart) >= 0))
+    .filter(transfer => (!dateEnd ? transfer : transfer.date.localeCompare(dateEnd) <= 0))
     .sort((a, b) => b.date.localeCompare(a.date))
     .map(transfer => {
       const forMe = transfer.recipientDocument === user.profile.document;
