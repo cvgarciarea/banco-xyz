@@ -2,9 +2,10 @@ import { getMyBalance } from "@/api/getMyBalance";
 import BalanceCard from "@/components/BalanceCard";
 import { useAuth } from "@/contexts/Auth";
 import { balanceKeyFactory } from "@/utils/queryKeyFactory";
+import Icon from "@react-native-vector-icons/material-design-icons";
 import { useQuery } from "@tanstack/react-query";
 import { Stack } from "expo-router";
-import { Button, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function Home() {
   const { user, token, signOut } = useAuth();
@@ -25,16 +26,7 @@ export default function Home() {
     <View style={styles.screen}>
       <Stack.Screen
         options={{
-          headerTitle: () => (
-            <View style={styles.header}>
-              <View>
-                <Text style={styles.headerTitle}>{user?.name}</Text>
-                <Text style={styles.headerSubtitle}>{user?.email}</Text>
-              </View>
-
-              <Button title="Log out" onPress={signOut} />
-            </View>
-          ),
+          headerTitle: "Mis cuentas",
         }}
       />
 
@@ -52,6 +44,11 @@ export default function Home() {
       >
         <BalanceCard isLoading={isLoading} isError={isError} balance={balance} />
       </ScrollView>
+
+      <Pressable style={styles.logoutButton}>
+        <Text style={styles.logoutButtonText}>Cerrar sesión</Text>
+        <Icon name="logout" size={24} color="red" />
+      </Pressable>
     </View>
   );
 }
@@ -67,6 +64,7 @@ const styles = StyleSheet.create({
 
   scrollViewContent: {
     paddingHorizontal: 16,
+    flexGrow: 1,
   },
 
   header: {
@@ -75,14 +73,19 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
 
-  headerTitle: {
-    fontWeight: "600",
-    fontSize: 18,
-    letterSpacing: 1.2,
+  logoutButton: {
+    borderWidth: 1,
+    borderColor: "red",
+    margin: 16,
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 16,
+    paddingVertical: 16,
   },
 
-  headerSubtitle: {
-    fontSize: 12,
-    color: "#666",
+  logoutButtonText: {
+    color: "red",
   },
 });
