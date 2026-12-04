@@ -21,7 +21,7 @@ export default function SignIn() {
         onSuccess: response => {
           if ("token" in response) {
             signIn(response.token, response.user);
-            router.replace("/");
+            router.replace("/(tabs)/home");
             return;
           }
 

@@ -1,20 +1,8 @@
-import { router } from "expo-router";
-import { useCallback } from "react";
-import { ActivityIndicator, Button, Text, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 import { styles } from "./BalanceCard.styles";
 import type { BalanceCardProps } from "./BalanceCard.types";
 
-export default function BalanceCard({
-  isLoading,
-  isError,
-  balance,
-  showTransfersButton = true,
-  orientation = "vertical",
-}: BalanceCardProps) {
-  const onNavigateToTransfersList = useCallback(() => {
-    router.push("/my-transfers");
-  }, []);
-
+export default function BalanceCard({ isLoading, isError, balance, orientation = "vertical" }: BalanceCardProps) {
   if (isLoading) {
     return (
       <View style={[styles.card, styles.cardCentered]}>
@@ -47,8 +35,6 @@ export default function BalanceCard({
               <Text style={styles.amount}>{balance.accountBalance}</Text>
             </View>
           </View>
-
-          {showTransfersButton && <Button title="->" onPress={onNavigateToTransfersList} />}
         </View>
       )}
     </View>
