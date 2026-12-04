@@ -1,8 +1,11 @@
+import { useAuth } from "@/contexts/Auth";
 import { ActivityIndicator, Text, View } from "react-native";
 import { styles } from "./BalanceCard.styles";
 import type { BalanceCardProps } from "./BalanceCard.types";
 
-export default function BalanceCard({ isLoading, isError, balance, orientation = "vertical" }: BalanceCardProps) {
+export default function BalanceCard({ isLoading, isError, balance }: BalanceCardProps) {
+  const { user } = useAuth();
+
   if (isLoading) {
     return (
       <View style={[styles.card, styles.cardCentered]}>
@@ -21,20 +24,16 @@ export default function BalanceCard({ isLoading, isError, balance, orientation =
 
   return (
     <View style={styles.card}>
+      <View>
+        <Text style={styles.label}>Propietario:</Text>
+        <Text style={styles.user}>{user?.name}</Text>
+        <Text style={styles.email}>({user?.email})</Text>
+      </View>
+
       {balance && "currency" in balance && (
-        <View style={styles.contentWrapper}>
-          <View
-            style={[
-              styles.textsWrapper,
-              orientation === "horizontal" ? styles.textsWrapperRow : styles.textsWrapperCol,
-            ]}
-          >
-            <Text style={styles.label}>Cuenta:</Text>
-            <View style={{ flexDirection: "row", marginRight: 16 }}>
-              <Text style={styles.currency}>{balance.currency}</Text>
-              <Text style={styles.amount}>{balance.accountBalance}</Text>
-            </View>
-          </View>
+        <View style={styles.balanceWrapper}>
+          <Text style={styles.label}>{balance.currency}</Text>
+          <Text style={styles.amount}>{balance.accountBalance}</Text>
         </View>
       )}
     </View>

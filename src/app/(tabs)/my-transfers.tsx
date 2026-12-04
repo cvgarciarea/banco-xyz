@@ -30,7 +30,7 @@ export default function MyTransfers() {
   return (
     <SafeAreaView>
       <View style={styles.contentWrapper}>
-        <Stack.Screen options={{ headerTitle: "Transfers" }} />
+        <Stack.Screen options={{ headerTitle: "Transferencias" }} />
 
         <FlatList
           refreshControl={<RefreshControl refreshing={isLoading || isRefetching} onRefresh={onRefresh} />}

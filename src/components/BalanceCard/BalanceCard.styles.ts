@@ -2,12 +2,15 @@ import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#adf",
-    borderRadius: 4,
-    padding: 10,
+    borderRadius: 8,
+    padding: 16,
     flexDirection: "row",
     width: "100%",
     marginVertical: 16,
+    borderWidth: 1,
+    borderColor: "#666",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
 
   cardCentered: {
@@ -15,36 +18,27 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  contentWrapper: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
-  textsWrapper: {
-    flex: 1,
-  },
-
-  textsWrapperRow: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
-  textsWrapperCol: {
-    flexDirection: "column",
-    justifyContent: "center",
-  },
-
   label: {
-    marginRight: 12,
+    marginRight: 8,
     fontSize: 14,
+    color: "#666",
   },
 
-  currency: {
-    marginRight: 4,
+  user: {
+    fontWeight: "bold",
+  },
+
+  email: {
+    color: "#666",
+  },
+
+  balanceWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
   },
 
   amount: {
     fontWeight: "bold",
+    fontSize: 22,
   },
 });
