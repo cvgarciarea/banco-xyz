@@ -45,7 +45,7 @@ export default function Home() {
         <BalanceCard isLoading={isLoading} isError={isError} balance={balance} />
       </ScrollView>
 
-      <Pressable style={styles.logoutButton}>
+      <Pressable style={styles.logoutButton} onPress={signOut}>
         <Text style={styles.logoutButtonText}>Cerrar sesión</Text>
         <Icon name="logout" size={24} color="red" />
       </Pressable>
