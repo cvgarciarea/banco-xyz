@@ -1,6 +1,5 @@
 export type MockUser = {
   auth: {
-    username: string;
     password: string;
     token: string;
   };
@@ -21,7 +20,6 @@ export type MockUser = {
 export const users: MockUser[] = [
   {
     auth: {
-      username: "miguel",
       password: "123456",
       token: "miguel-token",
     },
@@ -38,7 +36,6 @@ export const users: MockUser[] = [
   },
   {
     auth: {
-      username: "jorge",
       password: "123456",
       token: "jorge-token",
     },
@@ -55,7 +52,6 @@ export const users: MockUser[] = [
   },
   {
     auth: {
-      username: "maria",
       password: "123456",
       token: "maria-token",
     },

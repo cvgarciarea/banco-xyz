@@ -7,9 +7,8 @@ import { Alert, Button, StyleSheet, TextInput, View } from "react-native";
 
 export default function SignIn() {
   const { signIn } = useAuth();
-  const [username, setUsername] = useState("miguel");
+  const [email, setEmail] = useState("miguelb@mail.com");
   const [password, setPassword] = useState("123456");
-  const [loading] = useState(false);
 
   const {
     mutate: mutateLogin,
@@ -23,10 +22,9 @@ export default function SignIn() {
 
   const handleLogin = async () => {
     mutateLogin(
-      { username, password },
+      { email, password },
       {
         onSuccess: response => {
-          console.log("at mutation onSuccess", response);
           if ("token" in response) {
             signIn(response.token, response.user);
             router.replace("/");
@@ -41,13 +39,7 @@ export default function SignIn() {
 
   return (
     <View style={styles.container}>
-      <TextInput
-        placeholder="Username"
-        value={username}
-        onChangeText={setUsername}
-        style={styles.input}
-        autoCapitalize="none"
-      />
+      <TextInput placeholder="Email" value={email} onChangeText={setEmail} style={styles.input} autoCapitalize="none" />
       <TextInput
         placeholder="Password"
         value={password}
@@ -55,7 +47,7 @@ export default function SignIn() {
         secureTextEntry
         style={styles.input}
       />
-      <Button title={loading ? "Logging in..." : "Sign In"} onPress={handleLogin} disabled={loading} />
+      <Button disabled={isPending} title={isPending ? "Logging in..." : "Sign In"} onPress={handleLogin} />
     </View>
   );
 }
