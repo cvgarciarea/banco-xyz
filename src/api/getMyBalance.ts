@@ -1,6 +1,6 @@
-import type { LoginErrorResponse } from "@/typedefs/auth";
 import type { GetBalanceSuccessResponse } from "@/typedefs/balance";
 import { ErrorResponse } from "@/typedefs/http";
+import { delay } from "@/utils/delay";
 
 type GetMyBalanceParams = {
   token: string;
@@ -21,12 +21,12 @@ export async function getMyBalance({ token }: GetMyBalanceParams): Promise<GetBa
     const response = await fetch("/balance", options);
     const data = await response.json();
 
-    await new Promise(resolve => setTimeout(resolve, 3000));
+    await delay(1500);
 
     if (response.ok) {
       return data as GetBalanceSuccessResponse;
     } else {
-      return { ...data, status: response.status } as LoginErrorResponse;
+      return { message: data.message };
     }
   } catch (error) {
     return { message: "Network error" };

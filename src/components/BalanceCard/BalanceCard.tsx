@@ -1,11 +1,12 @@
 import { getMyBalance } from "@/api/getMyBalance";
 import { useAuth } from "@/contexts/Auth";
+import { balanceKeyFactory } from "@/utils/queryKeyFactory";
 import { useQuery } from "@tanstack/react-query";
+import { router } from "expo-router";
+import { useCallback } from "react";
 import { ActivityIndicator, Button, Text, View } from "react-native";
 import { styles } from "./BalanceCard.styles";
 import type { BalanceCardProps } from "./BalanceCard.types";
-
-const a = 1;
 
 export default function BalanceCard({ showTransfersButton = true, orientation = "vertical" }: BalanceCardProps) {
   const { user, token } = useAuth();
@@ -16,9 +17,13 @@ export default function BalanceCard({ showTransfersButton = true, orientation = 
     isError,
   } = useQuery({
     enabled: !!token,
-    queryKey: ["my-balance", user ? user.id : "no-user"],
-    queryFn: () => getMyBalance({ token: token ?? "" }),
+    queryKey: balanceKeyFactory.byUser(user?.id),
+    queryFn: () => getMyBalance({ token: token! }),
   });
+
+  const onNavigateToTransfersList = useCallback(() => {
+    router.push("/my-transfers");
+  }, []);
 
   if (isLoading) {
     return (
@@ -53,7 +58,7 @@ export default function BalanceCard({ showTransfersButton = true, orientation = 
             </View>
           </View>
 
-          {showTransfersButton && <Button title="->" />}
+          {showTransfersButton && <Button title="->" onPress={onNavigateToTransfersList} />}
         </View>
       )}
     </View>
