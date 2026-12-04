@@ -4,13 +4,16 @@ import SafeAreaView from "@/components/SafeAreaView";
 import TransferItem from "@/components/TransferItem";
 import { useAuth } from "@/contexts/Auth";
 import { transfersKeyFactory } from "@/utils/queryKeyFactory";
+import Icon from "@react-native-vector-icons/material-design-icons";
 import { useQuery } from "@tanstack/react-query";
 import { router, Stack } from "expo-router";
-import { useCallback } from "react";
-import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { useCallback, useState } from "react";
+import { FlatList, Pressable, RefreshControl, StyleSheet, TextInput, View } from "react-native";
 
 export default function MyTransfers() {
   const { user, token } = useAuth();
+
+  const [search, setSearch] = useState("");
 
   const {
     data: transfers,
@@ -19,8 +22,8 @@ export default function MyTransfers() {
     refetch,
   } = useQuery({
     enabled: !!token,
-    queryKey: transfersKeyFactory.byUser(user?.id),
-    queryFn: () => getMyTransfers({ token: token! }),
+    queryKey: transfersKeyFactory.withFilters({ userId: user?.id!, search }),
+    queryFn: () => getMyTransfers({ token: token!, search }),
   });
 
   const onRefresh = useCallback(() => {
@@ -31,6 +34,17 @@ export default function MyTransfers() {
     <SafeAreaView>
       <View style={styles.contentWrapper}>
         <Stack.Screen options={{ headerTitle: "Transferencias" }} />
+
+        <View style={styles.filtersBar}>
+          <TextInput
+            placeholder="Buscar"
+            style={styles.searchInput}
+            onSubmitEditing={event => setSearch(event.nativeEvent.text)}
+          />
+          <Pressable>
+            <Icon name="filter" size={24} color="#666" />
+          </Pressable>
+        </View>
 
         <FlatList
           refreshControl={<RefreshControl refreshing={isLoading || isRefetching} onRefresh={onRefresh} />}
@@ -53,5 +67,18 @@ const styles = StyleSheet.create({
   contentWrapper: {
     flex: 1,
     padding: 16,
+  },
+
+  filtersBar: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    borderBottomWidth: 1,
+    borderColor: "#222",
+    marginBottom: 4,
+  },
+
+  searchInput: {
+    flex: 1,
   },
 });

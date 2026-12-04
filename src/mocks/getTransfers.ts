@@ -17,11 +17,15 @@ export async function mockGetTransfers({
     return HttpResponse.json({ message: "Unauthorized: Invalid token" }, { status: 401 });
   }
 
+  const { searchParams } = new URL(request.url);
+  const search = searchParams.get("search")?.toLowerCase();
+
   const userTransfers: GetTransfersSuccessResponse = transfers
     .filter(
       transfer =>
         transfer.payeer.document === user.profile.document || transfer.recipientDocument === user.profile.document,
     )
+    .filter(transfer => (!search ? transfer : transfer.payeer.name.toLowerCase().includes(search)))
     .sort((a, b) => b.date.localeCompare(a.date))
     .map(transfer => {
       const forMe = transfer.recipientDocument === user.profile.document;
