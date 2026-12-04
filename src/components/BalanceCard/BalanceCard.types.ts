@@ -5,6 +5,5 @@ export type BalanceCardProps = {
   isLoading?: boolean;
   isError?: boolean;
   balance: ErrorResponse | GetBalanceSuccessResponse | undefined;
-  showTransfersButton?: boolean;
   orientation?: "vertical" | "horizontal";
 };

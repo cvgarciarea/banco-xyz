@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    flex: 1,
+    width: "100%",
     flexDirection: "row",
     justifyContent: "space-between",
   },

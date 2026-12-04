@@ -1,10 +1,11 @@
 import { getMyTransfers } from "@/api/getMyTransfers";
+import FAB from "@/components/FAB";
 import SafeAreaView from "@/components/SafeAreaView";
 import TransferItem from "@/components/TransferItem";
 import { useAuth } from "@/contexts/Auth";
 import { transfersKeyFactory } from "@/utils/queryKeyFactory";
 import { useQuery } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { useCallback } from "react";
 import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
 
@@ -38,6 +39,8 @@ export default function MyTransfers() {
           renderItem={({ item }) => <TransferItem transfer={item} />}
         />
       </View>
+
+      <FAB onPress={() => router.push("/transfer")} />
     </SafeAreaView>
   );
 }
