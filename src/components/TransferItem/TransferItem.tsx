@@ -7,16 +7,14 @@ type TransferItemProps = {
   transfer: Transfer;
 };
 
-const TransferItem = ({ transfer }: TransferItemProps) => {
-  return (
-    <View style={styles.tranferItem}>
-      <Text>{formatDate(transfer.date)}</Text>
+const TransferItem = ({ transfer }: TransferItemProps) => (
+  <View style={styles.tranferItem}>
+    <Text>{formatDate(transfer.date)}</Text>
 
-      <Text style={[styles.value, styles.negative]}>
-        {transfer.currency} {transfer.value}
-      </Text>
-    </View>
-  );
-};
+    <Text style={[styles.value, styles.negative]}>
+      {transfer.currency} {transfer.value}
+    </Text>
+  </View>
+);
 
 export default TransferItem;

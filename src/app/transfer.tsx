@@ -1,7 +1,13 @@
-import { StyleSheet, View } from "react-native";
+import SafeAreaView from "@/components/SafeAreaView";
+import TransferForm from "@/components/TransferForm";
+import { StyleSheet } from "react-native";
 
 export default function Transfer() {
-  return <View style={styles.screen} />;
+  return (
+    <SafeAreaView>
+      <TransferForm />
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
