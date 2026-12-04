@@ -10,15 +10,9 @@ export default function SignIn() {
   const [email, setEmail] = useState("miguelb@mail.com");
   const [password, setPassword] = useState("123456");
 
-  const {
-    mutate: mutateLogin,
-    isPending,
-    isError,
-  } = useMutation({
+  const { mutate: mutateLogin, isPending } = useMutation({
     mutationFn: login,
   });
-
-  console.log({ isPending, isError });
 
   const handleLogin = async () => {
     mutateLogin(
