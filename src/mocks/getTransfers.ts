@@ -1,5 +1,6 @@
 import type { ErrorResponse } from "@/typedefs/http";
 import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
+import { getUserByDocument } from "./getUserByDocument";
 import { getUserFromHeader } from "./getUserFromHeader";
 import { transfers, type Transfer } from "./transfers";
 
@@ -17,18 +18,26 @@ export async function mockGetTransfers({
   }
 
   const userTransfers: GetTransfersSuccessResponse = transfers
-    .filter(transfer => transfer.payeer.document === user.profile.document)
+    .filter(
+      transfer =>
+        transfer.payeer.document === user.profile.document || transfer.recipientDocument === user.profile.document,
+    )
     .sort((a, b) => b.date.localeCompare(a.date))
-    .map(transfer => ({
-      id: transfer.id,
-      value: transfer.value,
-      date: transfer.date,
-      currency: transfer.currency,
-      payeer: {
-        document: transfer.payeer.document,
-        name: transfer.payeer.name,
-      },
-    }));
+    .map(transfer => {
+      const forMe = transfer.recipientDocument === user.profile.document;
+      const otherUser = getUserByDocument(transfer.recipientDocument);
+
+      return {
+        id: transfer.id,
+        value: forMe ? transfer.value : -transfer.value,
+        date: transfer.date,
+        currency: transfer.currency,
+        payeer: {
+          document: forMe ? transfer.recipientDocument : user.profile.document,
+          name: forMe ? transfer.payeer.name : (otherUser?.profile.name ?? "Usuario desconocido"),
+        },
+      };
+    });
 
   return HttpResponse.json(userTransfers, { status: 200 });
 }

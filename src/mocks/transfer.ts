@@ -1,9 +1,10 @@
 import type { ErrorResponse } from "@/typedefs/http";
 import { KNOWN_CURRENCIES } from "@/utils/currency";
 import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
+import { getUserByDocument } from "./getUserByDocument";
 import { getUserFromHeader } from "./getUserFromHeader";
 import { transfers } from "./transfers";
-import { users, type MockUser } from "./users";
+import { users } from "./users";
 
 export type TransferSuccessResponse = {
   status: "success" | "error";
@@ -15,12 +16,6 @@ type TransferBody = {
   recipientDocument: string;
   transferDate: string;
 };
-
-function getUserByDocument(document?: string): MockUser | null {
-  if (typeof document !== "string") return null;
-
-  return users.find(user => user.profile.document === document) ?? null;
-}
 
 export async function mockTransfer({
   request,
