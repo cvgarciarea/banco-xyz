@@ -14,9 +14,7 @@ export default function RootLayout() {
 }
 
 function RootNavigator() {
-  const { token, isLoading } = useAuth();
-
-  if (isLoading) return null;
+  const { token } = useAuth();
 
   return (
     <Stack>
