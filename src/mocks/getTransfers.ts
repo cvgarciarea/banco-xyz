@@ -17,8 +17,10 @@ export async function mockGetTransfers({
   }
 
   const userTransfers: GetTransfersSuccessResponse = transfers
-    .filter(transfer => transfer.recipientDocument === user.profile.document)
+    .filter(transfer => transfer.payeer.document === user.profile.document)
+    .sort((a, b) => b.date.localeCompare(a.date))
     .map(transfer => ({
+      id: transfer.id,
       value: transfer.value,
       date: transfer.date,
       currency: transfer.currency,

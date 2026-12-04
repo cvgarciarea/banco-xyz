@@ -1,0 +1,9 @@
+export const balanceKeyFactory = {
+  all: () => ["my-balance"],
+  byUser: (userId?: string | number | null) => [...balanceKeyFactory.all(), userId ?? "no-user"],
+};
+
+export const transfersKeyFactory = {
+  all: () => ["my-transfers"],
+  byUser: (userId?: string | number | null) => [...transfersKeyFactory.all(), userId ?? "no-user"],
+};
