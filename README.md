@@ -22,6 +22,14 @@ Aplicación de demo
 yarn tests
 ```
 
+## Consideraciones:
+
+- Los usuarios son 3 y fijos, no hay flujo para registrarse
+- La información de la sesión se preserva al cerrar la aplicación
+- La inforamción de las transferencias tiene un estado "inicial" el cual puede modificarse durante la vida de la app, al reiniciar la app el estado inicial se restaura
+- Se agregó delay en la llamada de endpoints para simular estados de carga
+- Agregué una propiedad `id` a los items de transferencias (endpoint `GET /transferlist`) que no estaba en las especificaciones, únicamente para poder usarlo como key de los `TransferItem` de forma cómoda
+
 ## Usuarios disponibles
 
 | Nombre          | Documento (destino para transferir) | Email            | Contraseña | Balance inicial | Moneda |
