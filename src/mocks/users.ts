@@ -46,8 +46,8 @@ export const users: MockUser[] = [
       document: "jorge123",
     },
     account: {
-      balance: 4523,
-      currency: "UYU",
+      balance: 2100,
+      currency: "USD",
     },
   },
   {
@@ -63,7 +63,7 @@ export const users: MockUser[] = [
     },
     account: {
       balance: 9999,
-      currency: "UYU",
+      currency: "BRL",
     },
   },
 ];
