@@ -1,7 +1,10 @@
 import type { ErrorResponse } from "@/typedefs/http";
+import { KNOWN_CURRENCIES } from "@/utils/currency";
 import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
+import { getUserByDocument } from "./getUserByDocument";
 import { getUserFromHeader } from "./getUserFromHeader";
-import { users, type MockUser } from "./users";
+import { transfers } from "./transfers";
+import { users } from "./users";
 
 export type TransferSuccessResponse = {
   status: "success" | "error";
@@ -13,16 +16,6 @@ type TransferBody = {
   recipientDocument: string;
   transferDate: string;
 };
-
-function isKnownCurrency(currency: string): boolean {
-  return ["UYU", "USD"].includes(currency.toUpperCase());
-}
-
-function getUserByDocument(document?: string): MockUser | null {
-  if (typeof document !== "string") return null;
-
-  return users.find(user => user.profile.document === document) ?? null;
-}
 
 export async function mockTransfer({
   request,
@@ -36,7 +29,7 @@ export async function mockTransfer({
   }
 
   const body = (await request.json()) as TransferBody;
-  if (!isKnownCurrency(body.currency)) {
+  if (!KNOWN_CURRENCIES.includes(body.currency)) {
     return HttpResponse.json({ message: "Unknown currency" }, { status: 400 });
   }
 
@@ -50,9 +43,31 @@ export async function mockTransfer({
     return HttpResponse.json({ message: "Recipient user not found" }, { status: 400 });
   }
 
+  if (user.profile.document === recipient.profile.document) {
+    return HttpResponse.json({ message: "Can not transfer to the same user" }, { status: 400 });
+  }
+
   // TODO: validate body.transferDate
   // TODO: use body.transferDate
-  // TODO: apply user.account.balance and recipient.account.balance changes
+
+  transfers.push({
+    currency: body.currency,
+    recipientDocument: body.recipientDocument,
+    value: body.value,
+    id: `${new Date().getTime()}`,
+    date: body.transferDate,
+    payeer: {
+      document: user.profile.document,
+      name: user.profile.name,
+    },
+  });
+
+  const payeerUserIndex = users.findIndex(_user => _user.profile.id === user.profile.id);
+  const recipientUserIndex = users.findIndex(_user => _user.profile.id === recipient.profile.id);
+
+  // TODO: convert between currencies
+  users[payeerUserIndex].account.balance -= body.value;
+  users[recipientUserIndex].account.balance += body.value;
 
   return HttpResponse.json({
     status: "success",

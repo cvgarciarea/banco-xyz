@@ -1,7 +1,8 @@
 import type { LoginErrorResponse, LoginSuccessResponse } from "@/typedefs/auth";
+import { delay } from "@/utils/delay";
 
 export type LoginParams = {
-  username: string;
+  email: string;
   password: string;
 };
 
@@ -17,6 +18,8 @@ export async function login(params: LoginParams): Promise<LoginErrorResponse | L
 
     const response = await fetch("/login", options);
     const data = await response.json();
+
+    await delay(1000);
 
     if (response.ok) {
       return data as LoginSuccessResponse;

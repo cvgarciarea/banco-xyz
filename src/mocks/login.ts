@@ -4,7 +4,7 @@ import { HttpResponse, type DefaultBodyType, type StrictRequest } from "msw";
 import { users } from "./users";
 
 type LoginBody = {
-  username: string;
+  email: string;
   password: string;
 };
 
@@ -15,7 +15,7 @@ export async function mockLogin({
 }): Promise<HttpResponse<LoginSuccessResponse | ErrorResponse>> {
   const body = (await request.json()) as LoginBody;
 
-  const user = users.find(user => user.auth.username === body.username && user.auth.password === body.password);
+  const user = users.find(user => user.profile.email === body.email && user.auth.password === body.password);
 
   if (user) {
     const response: LoginSuccessResponse = {

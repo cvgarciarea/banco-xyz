@@ -1,4 +1,5 @@
 import { type User } from "@/typedefs/auth";
+import { queryClient } from "@/utils/queryClient";
 import * as SecureStore from "expo-secure-store";
 import { type PropsWithChildren, createContext, useCallback, useContext, useEffect, useState } from "react";
 
@@ -43,7 +44,10 @@ export const SessionProvider = ({ children }: PropsWithChildren) => {
     SecureStore.setItemAsync(USER_KEY, JSON.stringify(newUser));
   }, []);
 
-  const signOut = useCallback(() => {
+  const signOut = useCallback(async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+
     setToken(null);
     setUser(null);
 
