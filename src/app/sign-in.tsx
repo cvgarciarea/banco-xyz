@@ -55,7 +55,7 @@ export default function SignIn() {
           <Icon name={passwordVisible ? "eye-off" : "eye"} size={18} color="#888" />
         </Pressable>
       </View>
-      <Button disabled={isPending} title={isPending ? "Logging in..." : "Sign In"} onPress={handleLogin} />
+      <Button disabled={isPending} title={isPending ? "Iniciando sesión..." : "Iniciar sesión"} onPress={handleLogin} />
     </View>
   );
 }
